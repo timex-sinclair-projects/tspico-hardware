@@ -59,6 +59,19 @@ From proto3 on, the four buttons sit in a 2x2 block at the top edge of the card,
 
 Proto1 and proto2 have the same four buttons in a single row, left to right SW1 to SW4.
 
+### v2.6 buttons
+
+v2.6 keeps v2.2's designators, so the numbering differs from v3. The four buttons sit along the top edge. Seen from the component side with the edge connector at the bottom, left to right:
+
+| Position | Button | Wired to | What it does |
+|---|---|---|---|
+| Far left, by the RP2040 | SW4 BOOTSEL | RP2040 QSPI chip select, through 1k (R24) | Hold it while pressing Pico Reset (or plugging in USB) to start the RP2040's USB bootloader for loading firmware. |
+| Right group, 1st | SW1 NMI | 2068 /NMI | Sends the Z80 a non-maskable interrupt. |
+| Right group, 2nd | SW2 TS Reset | 2068 /RESET | Resets the TS2068. The card keeps running. |
+| Right group, 3rd | SW3 Pico Reset | RP2040 RUN | Resets the RP2040 on the card, not the 2068. |
+
+Each of the three on the right has a DNP pad pair just to its right (JP2 NMI, JP3 Reset, JP5 Pico Reset) for wiring an external button.
+
 The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware progress is in [docs/v3-firmware-port-plan.md](docs/v3-firmware-port-plan.md).
 
 ## Repository
