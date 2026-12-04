@@ -39,7 +39,25 @@ v3 adds WiFi, sound, a joystick port and a display on top of that.
 - **Tape:** EAR out and SPK/TAP in.
 - **Bus control:** the card holds the 2068 in reset until it is ready, instead of a fixed 555 delay. There is also a /WAIT output, which the firmware does not use.
 - **Power:** the card runs from the 2068's 5 V or from USB-C alone on the bench.
-- **Buttons:** TS Reset, NMI, RUN and BOOTSEL.
+- **Buttons:** TS Reset, NMI, RUN and BOOTSEL (chart below).
+
+### v3 buttons
+
+From proto3 on, the four buttons sit in a 2x2 block at the top edge of the card, left of the OLED header. Seen from the component side with the edge connector at the bottom:
+
+| | Left | Right |
+|---|---|---|
+| **Top row** (board edge) | **SW1 TS Reset** | **SW2 NMI** |
+| **Bottom row** | **SW3 RUN** | **SW4 BOOTSEL** |
+
+| Button | Wired to | What it does |
+|---|---|---|
+| SW1 TS Reset | 2068 /RESET | Resets the TS2068. The card keeps running. |
+| SW2 NMI | 2068 /NMI | Sends the Z80 a non-maskable interrupt. |
+| SW3 RUN | RP2350B RUN | Resets the RP2350B on the card, not the 2068. |
+| SW4 BOOTSEL | RP2350B QSPI chip select, through 1k | Hold it while pressing RUN (or plugging in USB) to start the RP2350B's USB bootloader for loading firmware. |
+
+Proto1 and proto2 have the same four buttons in a single row, left to right SW1 to SW4.
 
 The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware progress is in [docs/v3-firmware-port-plan.md](docs/v3-firmware-port-plan.md).
 
