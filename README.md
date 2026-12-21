@@ -84,9 +84,9 @@ The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware pr
 | `docs/` | [PLAN.md](PLAN.md) (plan), [docs/v3-architecture.md](docs/v3-architecture.md) (interface spec), part mapping, archived variants. |
 | `old/` | TS-Pico v2.2: the shipped through-hole design (CircuitStudio project and full fab package, September 2023). Reference only. |
 
-![TS-Pico v3, prototype 3](hardware/renders/tspico-v3-iso.png)
+![TS-Pico v3, prototype 4](hardware/renders/tspico-v3-iso.png)
 
-The v3 board (prototype 3). Schematic: [hardware/docs/tspico-v3-schematic.pdf](hardware/docs/tspico-v3-schematic.pdf). PCB layers: [hardware/docs/tspico-v3-pcb.pdf](hardware/docs/tspico-v3-pcb.pdf).
+The v3 board as it is in `hardware/`: prototype 4, not yet tagged (to order, use the latest release). Schematic: [hardware/docs/tspico-v3-schematic.pdf](hardware/docs/tspico-v3-schematic.pdf). PCB layers: [hardware/docs/tspico-v3-pcb.pdf](hardware/docs/tspico-v3-pcb.pdf).
 
 | v3 top | v3 bottom |
 |---|---|

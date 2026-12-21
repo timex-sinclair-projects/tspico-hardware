@@ -44,8 +44,8 @@ def row(refs, x0, y, dx, rot=0):
 BODY_H = 56.0
 R3Y, R2Y = BODY_H - 5.5, BODY_H - 13.5      # transceiver row, glue/DMA row
 
-# Body is 130 x 56 mm (tongue below). Left edge: ESP32 antenna (top corner), USB-C,
-# micro SD (shell flush with the edge). Right edge: audio jack, DE-9.
+# Body is 130 x 56 mm (tongue below). Left edge (proto4): ESP32 lying on its side with the
+# antenna out over the edge, micro SD below it. Right edge: audio jack, USB-C, DE-9.
 # Row 3, nearest the fingers: data U3 (fingers x 29-52, top copper), high address byte U2
 # directly over its fingers A15-A8 (x 54-72, bottom copper), control U4 (x 54-92).
 # Row 2: low address byte U1 above U2; its fingers are split (A0-A3 at x 44-52, A7-A4 at
@@ -90,22 +90,26 @@ P["U22"], P["C38"] = (44, 30, 0), (38, 30, 90)
 P["R27"], P["R26"] = (47.6, 23.7, 0), (47.6, 26.3, 0)          # USB series resistors on the way out to J1
 P["TP1"], P["TP2"], P["TP3"] = (6, 45.8, 0), (9.5, 45.8, 0), (13, 45.8, 0)
 P["R2"], P["R3"] = (20, 47.5, 0), (23.5, 47.5, 0)
-# top edge: ESP32-C3 (antenna over the edge), WiFi bulk cap, buttons, OLED header
-P["U40"] = (20, 8, 0)
-P["C46"] = (35.5, 9, 0)
+# proto4: ESP32-C3 turned 90 degrees, antenna out over the left edge (proto1-3: over the top edge).
+# x = 6.8 puts the antenna section and its keepout zone off the board and the pads nearest the
+# antenna 0.35 mm from the edge; y = 10.2 puts the module in the top-left corner (H1 moved right to
+# x = 18 for it) and pins 10-18, facing up, 1 mm from the top edge. Pins 1-9 face down.
+P["U40"] = (6.8, 10.2, 90)
+P["C46"] = (18.0, 14.5, 90)        # WiFi bulk cap beside the module, under H1
+P["D4"], P["R5"] = (24.5, 3.0, 0), (28.0, 3.0, 0)      # LED on the top edge right of H1
 P["C60"], P["C61"], P["R40"], P["R41"], P["R12"], P["R13"] = (34, 19, 0), (34, 22, 0), (34, 25, 0), (34, 28, 0), (34, 31, 0), (34, 34, 0)
 # proto3: buttons in a 2x2 block (RUN under TS Reset, BOOTSEL under NMI) so the 1.54in OLED module on J3
-# covers none of them; the LED moves to the gap left of the ESP32, between H1 and the USB-C socket
-P["D4"], P["R5"] = (2.0, 12.1, 90), (4.3, 12.1, 90)
+# covers none of them
 row(["SW1", "SW2"], 47, 4, 12.7, 0)
 row(["SW3", "SW4"], 47, 10.3, 12.7, 0)
 P["R22"], P["R23"] = (72, 9.5, 0), (78.5, 9.5, 0)
 P["J3"] = (93, 4, 90)
 P["R44"], P["R45"] = (103.5, 4.5, 90), (106.1, 4.5, 90)      # OLED I2C pull-ups past the end of the 4-pin header (proto3)
-# left edge: USB-C below the ESP32, micro SD below that (both open to the left)
-P["J1"] = (3.2, 21, 270)
-P["R24"], P["R25"] = (12, 21, 0), (15, 21, 0)
+# left edge: micro SD below the ESP32, opening to the left, where it was on proto1-3
 P["J2"] = (9.58, 35.5, 270)    # TF-01A: shell front 9.576 mm from the origin, so the shell is flush with the board edge
+# right edge (proto4): USB-C between the audio jack and the DE-9, opening to the right, CC resistors beside it
+P["J1"] = (126.8, 17.8, 90)
+P["R24"], P["R25"] = (116.8, 17.8, 90), (119.3, 17.8, 90)
 for i, r in enumerate(["R30", "R31", "R32", "R33", "R34"]):
     P[r] = (23.5, 26.6 + 2.7 * i, 0)
 for i, r in enumerate(["R35", "R36", "R37", "R38", "R39"]):
