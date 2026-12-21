@@ -218,7 +218,7 @@ LED calls on v3 cost about 100 µs each over I2C. Keep them out of the timing-cr
   - `map_slots` is a no-op until phase 5.
 - **The deep queues.** `put_block(buf, wait_ms)` in `tsbus` is v3's `STREAM_DMA`; Python never handles single bytes on the block paths. A host test reruns the v2 Z80 models (LOAD, commands, SAVE, ZX48) on 1,024-entry queues. It found one bug: in ZX48 mode a block was "sent" with up to 1,020 bytes unread. Fixed.
 - **The LED** (D4, XL9555 bit 5) is dimmed by two soft timers. `config.ini`'s `LED_BRIGHTNESS` is 1-100 %, default 5.
-- **SD hot insert** ([#21](https://github.com/factus10/tspico-hardware/issues/21)): two cards died going into a running proto1. The firmware had held CS, SCK and MOSI driven between commands, and clocked an empty socket for about 3.6 s each time it looked; the detect switch was never read. Now:
+- **SD hot insert** ([#21](https://github.com/timex-sinclair-projects/tspico-hardware/issues/21)): two cards died going into a running proto1. The firmware had held CS, SCK and MOSI driven between commands, and clocked an empty socket for about 3.6 s each time it looked; the detect switch was never read. Now:
   - the switch is read before any SD line is touched;
   - a new card gets 250 ms to settle;
   - the lines are plain inputs while no card is mounted, as v2's are.
