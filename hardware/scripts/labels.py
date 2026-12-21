@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 LOGO_LIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Symbol.pretty"
 LOGO = "OSHW-Logo2_9.8x8mm_SilkScreen"
-URL = "github.com/factus10/tspico-hardware"
+URL = "github.com/timex-sinclair-projects/tspico-hardware"
 LICENCE = "CERN-OHL-S-2.0"
 GROUP = "board_labels"
 
@@ -151,11 +151,17 @@ def main():
     path = os.path.join(REPO, pcb)
     board = pcbnew.LoadBoard(path)
 
-    for g in list(board.Groups()):
-        if g.GetName() == GROUP:
+    # Old labels: remove them, save, and start again in a fresh interpreter. In KiCad 10.0.5,
+    # once GetItems() has handed back the group's members, SWIG stops wrapping any BOX2I it
+    # returns, so the script could not measure the new labels in this process.
+    old = [g for g in board.Groups() if g.GetName() == GROUP]
+    if old:
+        for g in old:
             for it in list(g.GetItems()):
                 board.Remove(it)
             board.Remove(g)
+        pcbnew.SaveBoard(path, board)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
 
     top = [text(board, name, top_h, bold=True)]
     move_centre(top, *top_c)

@@ -200,7 +200,8 @@ def board():
     for (x0, y0), (x1, y1) in edge:
         out.append(f'  (gr_line (start {x0:.4f} {y0:.4f}) (end {x1:.4f} {y1:.4f}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts") (uuid "{u()}"))')
     out.append('  ' + edge_connector_footprint(embedded=True, at=(tx0 + TONGUE_W / 2, body_h)).replace("\n", "\n  "))
-    for i, at in enumerate([(5, 5), (113.6, 4.2), (5, body_h - 5), (112, body_h - 4.5)], 1):
+    # H1 at x = 18 (proto4; 5 on proto1-3) so the ESP32, turned on its side, can sit in the top-left corner
+    for i, at in enumerate([(18, 5), (113.6, 4.2), (5, body_h - 5), (112, body_h - 4.5)], 1):
         out.append('  ' + mounting_hole(f"H{i}", at).replace("\n", "\n  "))
     for i, at in enumerate([(14, body_h - 2.5), (42, 3.5), (104, body_h - 2.5)], 1):
         out.append('  ' + fiducial(f"FID{i}", at).replace("\n", "\n  "))

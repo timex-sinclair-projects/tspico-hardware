@@ -84,9 +84,9 @@ The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware pr
 | `docs/` | [PLAN.md](PLAN.md) (plan), [docs/v3-architecture.md](docs/v3-architecture.md) (interface spec), part mapping, archived variants. |
 | `old/` | TS-Pico v2.2: the shipped through-hole design (CircuitStudio project and full fab package, September 2023). Reference only. |
 
-![TS-Pico v3, prototype 3](hardware/renders/tspico-v3-iso.png)
+![TS-Pico v3, prototype 4](hardware/renders/tspico-v3-iso.png)
 
-The v3 board (prototype 3). Schematic: [hardware/docs/tspico-v3-schematic.pdf](hardware/docs/tspico-v3-schematic.pdf). PCB layers: [hardware/docs/tspico-v3-pcb.pdf](hardware/docs/tspico-v3-pcb.pdf).
+The v3 board as it is in `hardware/`: prototype 4, not yet tagged (to order, use the latest release). Schematic: [hardware/docs/tspico-v3-schematic.pdf](hardware/docs/tspico-v3-schematic.pdf). PCB layers: [hardware/docs/tspico-v3-pcb.pdf](hardware/docs/tspico-v3-pcb.pdf).
 
 | v3 top | v3 bottom |
 |---|---|
@@ -123,6 +123,6 @@ See `hardware/README.md` for the project layout and the geometry the edge connec
 
 The hardware designs in this repository (`hardware/`, `hardware-v2.5/`, `hardware-v2.6/`, `old/` and the design documents in `docs/`) are released under the [CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSE) (CERN-OHL-S-2.0). You may make, modify and sell boards from them. If you distribute a modified design, or boards made from one, you must publish the modified design under the same licence.
 
-**Source Location:** https://github.com/factus10/tspico-hardware. The v2.6 and v3 boards carry this URL, the licence name and the open-source hardware logo on their bottom silkscreen. Boards made from a modified design must carry the location of the modified source instead.
+**Source Location:** https://github.com/timex-sinclair-projects/tspico-hardware. The v2.6 and v3 boards carry this URL, the licence name and the open-source hardware logo on their bottom silkscreen. Boards made from a modified design must carry the location of the modified source instead.
 
 Not covered: the bring-up firmware in `firmware/` is software and is not licensed under CERN-OHL-S. `firmware/bringup/pico_sdk_import.cmake` keeps Raspberry Pi's BSD-3-Clause licence. Zimodem is fetched at build time from its own repository under its own licence. KiCad library parts and 3D models are used under the KiCad libraries' licence.
