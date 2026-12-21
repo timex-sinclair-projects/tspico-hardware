@@ -1,10 +1,10 @@
 # TS-Pico v3 KiCad project
 
-Status 2026-10-19: prototype 3 ([v3.0-proto3](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto3), changes below). Proto1 ([v3.0-proto1](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto1)) was built and brought up; proto2 added its fixes (below). Both proto2 and proto3 were routed by `scripts/flow.py` with no hand edits, DRC clean at every severity. ERC: one warning, U4's unused input tied to GND.
+Status 2026-12-21: prototype 4 ([v3.0-proto4](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v3.0-proto4), changes below). Proto1 ([v3.0-proto1](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto1)) was built and brought up; proto2 added its fixes (below). Proto2, proto3 and proto4 were all routed by `scripts/flow.py` with no hand edits, DRC clean at every severity. ERC: one warning, U4's unused input tied to GND.
 
-**To order:** the JLCPCB upload files (Gerber zip, BOM, placement), ordering notes, schematic PDF and renders are on the [v3.0-proto3.1 release](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto3.1): proto3 with the board labels, and L1 assembled by JLCPCB again. U22, J3 and J5 are fitted by hand. [v3.0-proto3](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto3) is the same copper without the labels, with L1 fitted by hand. Proto2: [v3.0-proto2.1](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto2.1) (L1 by hand) and [v3.0-proto2](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto2) (L1 assembled by JLCPCB), same Gerbers. To regenerate them from this folder, run `python3 scripts/gen_fab.py` (output in `fab/jlcpcb/`).
+**To order:** the JLCPCB upload files (Gerber zip, BOM, placement), ordering notes, schematic PDF and renders are on the [v3.0-proto4 release](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v3.0-proto4). U22, J3 and J5 are fitted by hand. Earlier: [v3.0-proto3.1](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto3.1) is proto3 with the board labels and L1 assembled by JLCPCB; [v3.0-proto3](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto3) is the same copper without the labels, with L1 fitted by hand. Proto2: [v3.0-proto2.1](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto2.1) (L1 by hand) and [v3.0-proto2](https://github.com/factus10/tspico-hardware/releases/tag/v3.0-proto2) (L1 assembled by JLCPCB), same Gerbers. To regenerate them from this folder, run `python3 scripts/gen_fab.py` (output in `fab/jlcpcb/`).
 
-## Proto4 changes (branch `claude/rp2350-inductor-replacement-f42f1a`, not yet tagged)
+## Proto4 changes
 
 | Change | Parts | Why |
 |---|---|---|
@@ -15,7 +15,7 @@ Status 2026-10-19: prototype 3 ([v3.0-proto3](https://github.com/factus10/tspico
 | USB-C on the right edge | J1 between the audio jack J4 and the DE-9 J5, opening to the right; R24/R25 beside it | Requested layout change, and the left edge has no room for it beside the turned module. D+/D- now run about 80 mm from R26/R27 at the RP2350B; fine at USB full speed. |
 | LED moved | D4/R5 to the top edge, right of H1 | The module takes the LED's proto3 spot. |
 
-Routed again 2026-12-21 for the ESP32/USB-C move by `scripts/flow.py` on its first attempt with no hand edits: 2083 track segments, 390 vias (the 2026-11-04 routing had 2112 and 401), DRC clean at every severity (no errors, warnings or unconnected items), no tracks on the plane layers. ERC: the one known warning (U4). 40 BOM lines, 142 parts, $14.19/board on 10 boards with fees (proto3.1: $14.68).
+Routed again 2026-12-21 for the ESP32/USB-C move by `scripts/flow.py` on its first attempt with no hand edits: 2083 track segments, 390 vias (the 2026-11-04 routing had 2112 and 401), DRC clean at every severity (no errors, warnings or unconnected items), no tracks on the plane layers. ERC: the one known warning (U4). 40 BOM lines, 142 parts, $13.59/board on 10 boards with fees at JLCPCB's 2026-12-21 prices, every part in stock (proto3.1: $14.68).
 
 Firmware for proto4: the core voltage is fixed, so `vreg_set_voltage()` has no effect (harmless). Set the VREG `HIZ` bit after boot (unlock with `VREG_CTRL.UNLOCK` first): the on-chip regulator still starts at power-up and draws about 400 µA until then. Never put the regulator in low-power mode: the datasheet says it can't be disconnected from DVDD in that mode.
 
