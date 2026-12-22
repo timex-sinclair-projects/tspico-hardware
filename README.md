@@ -79,6 +79,7 @@ The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware pr
 | Folder | What |
 |---|---|
 | `hardware/` | TS-Pico v3: KiCad 10 project. RP2350B chip-down, surface mount, JLCPCB assembly. See `hardware/README.md`; order files in [v3.0-proto4](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v3.0-proto4). |
+| `hardware/case/` | 3D-printable case for v3 by Joe VandeZande. Fits proto3 and proto3.1, not proto4. See `hardware/case/README.md`. |
 | `hardware-v2.5/` | TS-Pico v2.5: the v2.2 circuit all surface mount on the v3 outline, plus bench programming of the flash from the Pico. KiCad 10. See `hardware-v2.5/README.md`; order files in [v2.5-proto1](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v2.5-proto1). |
 | `hardware-v2.6/` | TS-Pico v2.6: the v2.2 circuit with the RP2040 on the board, SMT except the DIP-32 flash and SRAM (socketed, hand-soldered). KiCad 10. See `hardware-v2.6/README.md`; order files in [v2.6-proto2](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v2.6-proto2). |
 | `docs/` | [PLAN.md](PLAN.md) (plan), [docs/v3-architecture.md](docs/v3-architecture.md) (interface spec), part mapping, archived variants. |
