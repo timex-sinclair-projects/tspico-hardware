@@ -20,3 +20,7 @@ socket and the micro SD card. For v3, see [`hardware/case`](../../hardware/case/
 ![A v2.2 board in the bottom half](images/board-in-case.jpg)
 
 ![The micro SD card side](images/case-side.jpg)
+
+## Licence
+
+CERN-OHL-S-2.0, like the board: see [LICENSE](../../LICENSE).
