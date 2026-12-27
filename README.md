@@ -84,6 +84,7 @@ The full spec is [docs/v3-architecture.md](docs/v3-architecture.md). Firmware pr
 | `hardware-v2.6/` | TS-Pico v2.6: the v2.2 circuit with the RP2040 on the board, SMT except the DIP-32 flash and SRAM (socketed, hand-soldered). KiCad 10. See `hardware-v2.6/README.md`; order files in [v2.6-proto2](https://github.com/timex-sinclair-projects/tspico-hardware/releases/tag/v2.6-proto2). |
 | `docs/` | [PLAN.md](PLAN.md) (plan), [docs/v3-architecture.md](docs/v3-architecture.md) (interface spec), part mapping, archived variants. |
 | `old/` | TS-Pico v2.2: the shipped through-hole design (CircuitStudio project and full fab package, September 2023). Reference only. |
+| `old/case/` | 3D-printable case for v2.2 by Joe VandeZande. See [`old/case/README.md`](old/case/README.md). |
 
 ![TS-Pico v3, prototype 4](hardware/renders/tspico-v3-iso.png)
 
