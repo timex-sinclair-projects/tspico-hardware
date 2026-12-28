@@ -21,6 +21,9 @@ socket and the micro SD card. For v3, see [`hardware/case`](../../hardware/case/
 
 ![The micro SD card side](images/case-side.jpg)
 
+If your board has the SD card soldered to the back, use the version in
+[`sd-on-back`](sd-on-back/README.md).
+
 ## Licence
 
 CERN-OHL-S-2.0, like the board: see [LICENSE](../../LICENSE).
